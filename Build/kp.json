@@ -1,0 +1,15 @@
+{
+"companyName": "PantyParrot",
+"productName": "KaijuPrincess",
+"productVersion": "1.05",
+"dataUrl": "kp.data.unityweb",
+"wasmCodeUrl": "kp.wasm.code.unityweb",
+"wasmFrameworkUrl": "kp.wasm.framework.unityweb",
+"graphicsAPI": ["WebGL 2.0","WebGL 1.0"],
+"webglContextAttributes": {"preserveDrawingBuffer": false},
+"splashScreenStyle": "Dark",
+"backgroundColor": "#231F20",
+"developmentBuild": false,
+"multithreading": false,
+"unityVersion": "2019.4.13f1"
+}

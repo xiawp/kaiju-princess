@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>KP</title>
+    <style>
+      /* Убираем отступы и скролл */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+        cursor: none !important;   /* скрываем системный курсор */
+      }
+
+      /* Контейнер на весь экран */
+      #gameContainer {
+        width: 100vw;
+        height: 100vh;
+        display: block;
+        cursor: none !important;
+      }
+
+      /* Canvas внутри контейнера растягивается */
+      #gameContainer canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        background: #000;
+        cursor: none !important;   /* скрываем курсор и на самом canvas */
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gameContainer"></div>
+
+    <script src="Build/UnityLoader.js"></script>
+    <script>
+      var gameInstance = UnityLoader.instantiate("gameContainer", "Build/kp.json");
+
+      // На всякий случай принудительно ставим cursor: none на canvas
+      // (Unity после загрузки может перезаписать стили)
+      function hideCursor() {
+        var canvas = document.querySelector("#gameContainer canvas");
+        if (canvas) {
+          canvas.style.setProperty("cursor", "none", "important");
+        }
+      }
+      setInterval(hideCursor, 500);
+
+      // Дополнительно: если Unity выставит курсор обратно через настройки,
+      // можно подстраховаться обработчиком движения мыши
+      document.addEventListener("mousemove", function (e) {
+        if (e.target && e.target.style) {
+          e.target.style.setProperty("cursor", "none", "important");
+        }
+      });
+    </script>
+  </body>
+</html>
